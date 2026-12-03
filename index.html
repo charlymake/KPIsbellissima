@@ -970,6 +970,42 @@
     margin-top: 6px;
   }
   .login-submit:hover { background: var(--accent-ink); }
+  /* ---- Ticker de ventas ---- */
+  .tk-card { padding: 26px 28px 18px; }
+  .tk-head { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .tk-title { display:flex; align-items:center; gap:12px; font-size:30px; font-weight:600; letter-spacing:-0.01em; }
+  .tk-ic { width:36px; height:36px; border-radius:50%; background:var(--accent-soft); color:var(--accent-ink); display:inline-flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; }
+  .tk-controls { display:flex; gap:10px; }
+  .tk-pill { position:relative; display:inline-flex; }
+  .tk-pill select { appearance:none; -webkit-appearance:none; font:inherit; font-size:13px; font-weight:500; color:var(--accent-ink); background:var(--accent-soft); border:none; border-radius:100px; padding:9px 34px 9px 16px; cursor:pointer; }
+  .tk-pill::after { content:""; position:absolute; right:14px; top:50%; width:7px; height:7px; border-right:2px solid var(--accent-ink); border-bottom:2px solid var(--accent-ink); transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+  .tk-pill select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .tk-value { font-size:24px; font-weight:500; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .tk-sub { display:flex; gap:10px; align-items:baseline; font-size:13.5px; margin-top:2px; min-height:20px; }
+  .tk-chg { font-weight:600; font-variant-numeric:tabular-nums; }
+  .tk-chg.up { color:var(--status-good); } .tk-chg.down { color:var(--status-critical); }
+  .tk-date { color:var(--text-muted); }
+  .tk-chart-wrap { margin-top:14px; position:relative; }
+  #tk-chart { width:100%; height:auto; display:block; overflow:visible; touch-action:pan-y; }
+  #tk-chart text { font-size:12px; fill:var(--text-secondary); font-family:inherit; }
+  .tk-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; color:var(--text-muted); margin-top:8px; }
+  .tk-legend i { display:inline-block; width:18px; height:0; border-top:2px solid var(--accent); vertical-align:middle; margin-right:6px; }
+  .tk-legend i.ghost { border-top:2px dashed var(--text-muted); }
+  .tk-pill select { display:none; }
+  .tk-pill::after { display:none; }
+  .tk-btn { display:inline-flex; align-items:center; gap:10px; font:inherit; font-size:13px; font-weight:500; color:var(--accent-ink); background:var(--accent-soft); border:2px solid transparent; border-radius:100px; padding:8px 16px; cursor:pointer; }
+  .tk-btn[aria-expanded="true"] { border-color:var(--accent); }
+  .tk-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .tk-btn svg { width:12px; height:12px; }
+  .tk-menu { position:absolute; top:calc(100% + 8px); right:0; min-width:200px; background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 32px -8px rgba(0,0,0,0.25); padding:8px; z-index:50; list-style:none; margin:0; }
+  .tk-menu[hidden] { display:none; }
+  .tk-menu li { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:11px 14px; border-radius:10px; font-size:14.5px; color:var(--text-primary); cursor:pointer; }
+  .tk-menu li:hover, .tk-menu li:focus { background:var(--surface-sunk); outline:none; }
+  .tk-menu li[aria-selected="true"] { background:var(--surface-sunk); }
+  .tk-menu li .ck { visibility:hidden; color:var(--text-primary); }
+  .tk-menu li[aria-selected="true"] .ck { visibility:visible; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  @media (max-width: 600px) { .tk-title { font-size:24px; } .tk-card { padding:20px 16px 14px; } }
 </style>
 
 <div id="login-gate">
@@ -1165,6 +1201,43 @@
 
 <div class="tab-panel" data-panel="nav-ventas" hidden>
 
+  <div class="section-divider">
+    <div class="eyebrow">Tu venta, al día</div>
+    <hr>
+  </div>
+
+  <section class="card tk-card" id="ticker-card">
+    <div class="tk-head">
+      <div class="tk-title"><span class="tk-ic" aria-hidden="true">$</span>Ventas Bellissima</div>
+      <div class="tk-controls">
+        <div class="tk-pill"><span class="sr-only">Periodo</span>
+          <select id="tk-period" aria-label="Periodo">
+            <option value="1d">1 día</option>
+            <option value="1s">1 semana</option>
+            <option value="1m" selected>1 mes</option>
+            <option value="3m">3 meses</option>
+            <option value="1a">1 año</option>
+          </select>
+        </div>
+        <div class="tk-pill"><span class="sr-only">Dato</span>
+          <select id="tk-metric" aria-label="Dato">
+            <option value="r" selected>Ventas $</option>
+            <option value="t">Tickets</option>
+            <option value="a">Ticket prom.</option>
+            <option value="u">Piezas</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="tk-value" id="tk-value">—</div>
+    <div class="tk-sub"><span class="tk-chg" id="tk-chg"></span><span class="tk-date" id="tk-date"></span></div>
+    <div class="tk-chart-wrap">
+      <svg id="tk-chart" viewBox="0 0 760 250" role="img" aria-label="Gráfica de ventas"></svg>
+    </div>
+    <div class="tk-legend" id="tk-legend"></div>
+  </section>
+
+
 <div class="section-divider">
     <div class="eyebrow">Temporadas · año completo</div>
     <hr>
@@ -1201,23 +1274,23 @@
         <div class="card-desc">Con tu inventario estimado al 3 de diciembre (último reporte de SAIT más tus movimientos) y lo que vendiste el último mes: te decimos cuántos días te va a durar el stock que tienes de cada producto, si sigues vendiendo igual. Está ordenado del más urgente al menos urgente, y solo incluye productos que sí se han vendido en el último mes.</div>
       </div>
     </div>
-    <div class="callout"><strong>125 productos</strong> que se vendieron el mes pasado hoy están en <strong>cero</strong> — entre todos generaron <strong>$18,212</strong> en ventas ese mes (231 piezas). Si no los surtes pronto, esa es la venta que estás dejando de hacer cada mes. De todo tu catálogo (10,819 productos), el 75% está en cero, pero la mayoría de esos nunca se ha vendido recientemente — estos 125 sí son los que urge atender.</div>
+    <div class="callout"><strong>123 productos</strong> que se vendieron el mes pasado hoy están en <strong>cero</strong> — entre todos generaron <strong>$17,784</strong> en ventas ese mes (223 piezas). Si no los surtes pronto, esa es la venta que estás dejando de hacer cada mes. De todo tu catálogo (10,819 productos), el 75% está en cero, pero la mayoría de esos nunca se ha vendido recientemente — estos 123 sí son los que urge atender.</div>
     <div class="scroll-wrap">
       <table class="reorder-table">
         <thead><tr><th>Producto</th><th>Línea</th><th>Stock hoy</th><th>Demanda/semana</th><th>Días de cobertura</th></tr></thead>
         <tbody>
           <tr><td>Wahl maquina peanut -8655 200-</td><td>Wahl</td><td>0</td><td>0.2</td><td class="balance-neg">Agotado</td></tr>
-          <tr><td>Prosa mascara tapa gris silicon</td><td>Prosa</td><td>0</td><td>2.8</td><td class="balance-neg">Agotado</td></tr>
           <tr><td>Bc estuche brochas 24 pzs nude -BSOD-</td><td>BC</td><td>0</td><td>0.2</td><td class="balance-neg">Agotado</td></tr>
-          <tr><td>Bc skin eye gel acido hialuronico -sk ddeg-</td><td>BC</td><td>0</td><td>0.4</td><td class="balance-neg">Agotado</td></tr>
-          <tr><td>Nefer coco crema peinar 300ml</td><td>Nefertiti</td><td>0</td><td>1.5</td><td class="balance-neg">Agotado</td></tr>
+          <tr><td>Bc skin eye gel acido hialuronico -sk ddeg-</td><td>BC</td><td>0</td><td>0.5</td><td class="balance-neg">Agotado</td></tr>
+          <tr><td>Prosa mascara tapa gris silicon</td><td>Prosa</td><td>0</td><td>2.5</td><td class="balance-neg">Agotado</td></tr>
+          <tr><td>Nefer coco crema peinar 300ml</td><td>Nefertiti</td><td>0</td><td>1.6</td><td class="balance-neg">Agotado</td></tr>
           <tr><td>J Denis pigmento p/cejas chocolate b</td><td>J Denis</td><td>0</td><td>0.7</td><td class="balance-neg">Agotado</td></tr>
-          <tr><td>Prosa mascara cafe</td><td>Prosa</td><td>1</td><td>2.8</td><td class="balance-neg">2.5 días</td></tr>
-          <tr><td>Alfa sachet cioccolato crema p/peinar 20ml</td><td>Alfaparf</td><td>4</td><td>10.1</td><td class="balance-neg">2.8 días</td></tr>
-          <tr><td>Prosa mascara tapa negra</td><td>Prosa</td><td>3</td><td>6.3</td><td class="balance-neg">3.3 días</td></tr>
-          <tr><td>Bissu polv comp fijador -3056500-</td><td>Bissu</td><td>3</td><td>4.2</td><td class="balance-neg">5.1 días</td></tr>
-          <tr><td>Prosa mascara microfibras</td><td>Prosa</td><td>6</td><td>5.5</td><td class="balance-neg">7.7 días</td></tr>
-          <tr><td>Ananda enchinador pest metalico</td><td>Ananda</td><td>3</td><td>2.2</td><td class="balance-neg">9.6 días</td></tr>
+          <tr><td>Prosa mascara cafe</td><td>Prosa</td><td>1</td><td>2.9</td><td class="balance-neg">2.4 días</td></tr>
+          <tr><td>Alfa sachet cioccolato crema p/peinar 20ml</td><td>Alfaparf</td><td>4</td><td>10.4</td><td class="balance-neg">2.7 días</td></tr>
+          <tr><td>Prosa mascara tapa negra</td><td>Prosa</td><td>3</td><td>5.6</td><td class="balance-neg">3.7 días</td></tr>
+          <tr><td>Bissu polv comp fijador -3056500-</td><td>Bissu</td><td>3</td><td>3.8</td><td class="balance-neg">5.5 días</td></tr>
+          <tr><td>Prosa mascara microfibras</td><td>Prosa</td><td>6</td><td>5.4</td><td class="balance-neg">7.8 días</td></tr>
+          <tr><td>Ananda enchinador pest metalico</td><td>Ananda</td><td>3</td><td>2.3</td><td class="balance-neg">9.3 días</td></tr>
         </tbody>
       </table>
     </div>
@@ -1228,7 +1301,7 @@
     <div class="card-head">
       <div>
         <div class="card-title">Productos que se te están agotando</div>
-        <div class="card-desc">Tienes 125 productos que se venden bien pero hoy ya no tienes ni una pieza. Aquí ves cuánto dinero estás dejando de ganar por cada línea de producto. Mientras más larga la barra, más urge surtir esa línea. <strong>Haz clic en una barra</strong> para ver la lista de productos de esa línea, del más al menos urgente.</div>
+        <div class="card-desc">Tienes 123 productos que se venden bien pero hoy ya no tienes ni una pieza. Aquí ves cuánto dinero estás dejando de ganar por cada línea de producto. Mientras más larga la barra, más urge surtir esa línea. <strong>Haz clic en una barra</strong> para ver la lista de productos de esa línea, del más al menos urgente.</div>
       </div>
     </div>
     <div class="scroll-wrap">
@@ -1456,7 +1529,7 @@
     </div>
   </section>
 
-  <footer class="note">Mapa de calor, estacionalidad y clasificación ABC calculados con tu reporte de ventas (50,873 líneas de venta · 23,008 tickets · 5 oct 2025 – 2 dic 2026); el periodo "Año completo" son los últimos 365 días (3 dic 2025 – 2 dic 2026). "Qué comprar ya", "Áreas de oportunidad" y todo lo de inventario usan tu stock estimado al 3 de diciembre de 2026 (último reporte de inventario de SAIT más las entradas y salidas registradas después). "Qué comprar ya" y "Productos que se te están agotando" usan las ventas del último mes con datos (1 nov – 2 dic 2026), sin contar ventas de mayoreo (5 piezas o más de un mismo producto en un ticket). Los promedios por día de la semana están normalizados por el número de veces que cada día aparece en el periodo correspondiente, para que un mes o año con más sábados que domingos no distorsione la comparación.</footer>
+  <footer class="note">Mapa de calor, estacionalidad y clasificación ABC calculados con tu reporte de ventas (50,873 líneas de venta · 23,008 tickets · 5 oct 2025 – 2 dic 2026); el periodo "Año completo" son los últimos 365 días (3 dic 2025 – 2 dic 2026). "Qué comprar ya", "Áreas de oportunidad" y todo lo de inventario usan tu stock estimado al 3 de diciembre de 2026 (último reporte de inventario de SAIT más las entradas y salidas registradas después). "Qué comprar ya" y "Productos que se te están agotando" usan las ventas del último mes con datos (2 nov – 2 dic 2026), sin contar ventas de mayoreo (5 piezas o más de un mismo producto en un ticket). Los promedios por día de la semana están normalizados por el número de veces que cada día aparece en el periodo correspondiente, para que un mes o año con más sábados que domingos no distorsione la comparación.</footer>
 
 </div>
 
@@ -1561,10 +1634,10 @@
     [0,1,1,1,1,1,1,1,1,0,0,0]  // Domingo: abre 10:00, cierra 18:00
   ];
 
-  const ticketsHeatmap = [[3.0,2.8,2.4,7.4,6.4,6.0,5.2,4.8,6.0,9.2,6.0,0.4],[2.2,3.6,5.2,4.2,4.8,8.2,4.4,6.4,5.0,4.8,3.6,0.0],[2.0,2.4,3.0,5.6,3.8,6.0,6.8,4.6,6.0,6.0,4.2,0.2],[1.75,3.5,4.25,5.5,6.0,4.25,4.25,3.75,3.75,6.25,7.25,0.0],[3.25,3.5,4.75,5.25,7.0,6.25,2.5,3.0,5.0,6.0,6.75,0.0],[3.5,3.5,5.75,6.0,5.25,9.5,6.5,8.0,8.0,4.0,6.0,0.0],[0.0,2.0,4.2,5.6,4.6,6.0,6.6,6.6,5.2,0.0,0.0,0.0]];
-  const revenueHeatmap = [[370,352,348,745,676,710,454,1226,635,1013,1043,84],[449,378,577,372,451,896,570,679,549,675,520,0],[304,290,450,681,468,980,630,457,806,831,507,37],[244,388,430,573,786,894,480,388,911,720,1013,0],[420,612,1037,709,750,898,184,397,572,769,617,0],[424,498,817,795,646,1433,636,855,739,352,657,0],[0,201,452,553,623,809,694,839,880,0,0,0]];
-  const avgTicketByDow = [128.5,116.7,127.3,135.2,130.8,119.0,123.8];
-  const ticketsByDowAvg = [59.6,52.4,50.6,50.5,53.2,66.0,40.8];
+  const ticketsHeatmap = [[3.0,2.8,2.4,7.4,6.4,6.0,5.2,4.8,6.0,9.2,6.0,0.4],[2.2,3.6,5.2,4.2,4.8,8.2,4.4,6.4,5.0,4.8,3.6,0.0],[2.0,2.4,3.0,5.6,3.8,6.0,6.8,4.6,6.0,6.0,4.2,0.2],[1.75,3.5,4.25,5.5,6.0,4.25,4.25,3.75,3.75,6.25,7.25,0.0],[3.25,3.5,4.75,5.25,7.0,6.25,2.5,3.0,5.0,6.0,6.75,0.0],[3.5,3.5,5.75,6.0,5.25,9.5,6.5,8.0,8.0,4.0,6.0,0.0],[0.0,2.0,4.0,5.25,3.75,6.25,6.75,6.5,4.75,0.0,0.0,0.0]];
+  const revenueHeatmap = [[370,352,348,745,676,710,454,1226,635,1013,1043,84],[449,378,577,372,451,896,570,679,549,675,520,0],[304,290,450,681,468,980,630,457,806,831,507,37],[244,388,430,573,786,894,480,388,911,720,1013,0],[420,612,1037,709,750,898,184,397,572,769,617,0],[424,498,817,795,646,1433,636,855,739,352,657,0],[0,182,495,515,431,863,764,854,695,0,0,0]];
+  const avgTicketByDow = [128.5,116.7,127.3,135.2,130.8,119.0,122.3];
+  const ticketsByDowAvg = [59.6,52.4,50.6,50.5,53.2,66.0,39.2];
 
   // ---- Datos del AÑO COMPLETO (3 dic 2025 – 2 dic 2026, 365 días, 20,024 tickets) ----
   const ticketsHeatmapAnnual = [[2.27,3.23,3.65,5.98,5.54,4.94,4.79,5.23,5.48,6.08,5.96,0.46],[2.13,3.85,4.48,5.83,4.87,5.38,5.08,5.04,5.0,5.83,5.65,0.27],[2.62,3.26,3.7,5.36,5.45,5.66,5.28,5.06,6.08,6.32,5.87,0.17],[2.33,3.65,3.88,5.15,5.21,4.52,5.08,4.88,5.38,5.33,5.71,0.38],[2.5,3.85,5.0,5.71,6.06,5.6,5.44,6.21,6.23,7.65,7.42,0.52],[3.87,4.21,6.4,6.75,7.58,7.02,5.96,6.12,6.83,6.62,5.96,0.19],[0.0,2.19,5.04,5.06,5.25,5.21,6.27,5.56,5.69,0.63,0.0,0.0]];
@@ -1578,7 +1651,7 @@
 
   const peakHours = {"0":"12:00 y 18:00","1":"14:00 y 16:00","2":"14:00 y 15:00","3":"18:00 y 19:00","4":"13:00 y 19:00","5":"14:00 y 16:00","6":"15:00 y 16:00"};
   const trafficLevel = {"0":"alto","1":"medio","2":"medio","3":"medio","4":"medio","5":"alto","6":"bajo"};
-  const recNote = {"0":"Tráfico alto, con pico entre 12:00 y 18:00. Ticket promedio de $128.","1":"Tráfico medio, con pico entre 14:00 y 16:00. Ticket promedio de $117.","2":"Tráfico medio, con pico entre 14:00 y 15:00. Ticket promedio de $127.","3":"Tráfico medio, con pico entre 18:00 y 19:00. Ticket promedio de $135.","4":"Tráfico medio, con pico entre 13:00 y 19:00. Ticket promedio de $131.","5":"Tráfico alto, con pico entre 14:00 y 16:00. Ticket promedio de $119.","6":"Tráfico bajo, con pico entre 15:00 y 16:00. Ticket promedio de $124."};
+  const recNote = {"0":"Tráfico alto, con pico entre 12:00 y 18:00. Ticket promedio de $128.","1":"Tráfico medio, con pico entre 14:00 y 16:00. Ticket promedio de $117.","2":"Tráfico medio, con pico entre 14:00 y 15:00. Ticket promedio de $127.","3":"Tráfico medio, con pico entre 18:00 y 19:00. Ticket promedio de $135.","4":"Tráfico medio, con pico entre 13:00 y 19:00. Ticket promedio de $131.","5":"Tráfico alto, con pico entre 14:00 y 16:00. Ticket promedio de $119.","6":"Tráfico bajo, con pico entre 15:00 y 16:00. Ticket promedio de $122."};
 
   // ---- Datos de ÚLTIMOS 6 MESES (2 jun – 2 dic 2026, 184 días, 9,943 tickets) ----
   const ticketsHeatmapMonths6 = [[2.46,3.08,3.88,6.08,6.08,5.5,4.5,4.81,5.62,6.46,6.46,0.42],[1.89,3.48,4.41,5.07,4.93,5.96,5.33,5.22,4.81,5.7,5.26,0.3],[2.56,2.78,3.63,5.19,5.11,5.22,5.19,4.78,6.07,5.85,5.63,0.11],[2.12,3.58,3.85,5.85,5.73,4.5,5.19,4.73,5.23,5.62,6.19,0.23],[2.73,4.15,4.88,5.31,6.31,5.92,4.77,6.5,5.92,6.85,6.58,0.35],[4.04,4.31,6.31,7.38,7.38,7.08,5.46,6.08,6.42,5.77,5.19,0.04],[0.0,2.12,5.31,4.69,5.42,5.46,6.15,5.65,4.88,0.27,0.0,0.0]];
@@ -1636,16 +1709,16 @@
       barMax: 160, startIdx: 357, endIdx: 448
     },
     month: {
-      label: "Último mes", periodChip: "1 nov – 2 dic 2026 · 32 días · 1,696 tickets",
+      label: "Último mes", periodChip: "2 nov – 2 dic 2026 · 31 días · 1,649 tickets",
       tickets: ticketsHeatmap, revenue: revenueHeatmap,
       avgTicketByDow: avgTicketByDow, ticketsByDowAvg: ticketsByDowAvg,
       peakHours: peakHours, trafficLevel: trafficLevel, recNote: recNote,
-      kpiVentas: "$212,907", kpiVentasNote: "32 días registrados",
-      kpiTicket: "$126", kpiTicketNote: "2.6 artículos por ticket",
-      kpiHora: "14:00", kpiHoraNote: "211 tickets acumulados en el mes",
+      kpiVentas: "$206,852", kpiVentasNote: "31 días registrados",
+      kpiTicket: "$125", kpiTicketNote: "2.6 artículos por ticket",
+      kpiHora: "14:00", kpiHoraNote: "206 tickets acumulados en el mes",
       kpiDiaAlto: "Sábado", kpiDiaAltoNote: "≈66 tickets / día en promedio",
-      kpiDiaBajo: "Domingo", kpiDiaBajoNote: "≈41 tickets / día en promedio",
-      barMax: 160, startIdx: 417, endIdx: 448
+      kpiDiaBajo: "Domingo", kpiDiaBajoNote: "≈39 tickets / día en promedio",
+      barMax: 160, startIdx: 418, endIdx: 448
     }
   };
   let currentPeriod = "annual";
@@ -1723,13 +1796,13 @@
   // entre los SKUs con venta reciente que hoy estan en stock = 0.
   const oportunidadLineas = [
     {linea: "BC", ingreso: 3728, unidades: 25, skus: 17},
-    {linea: "Bissu", ingreso: 2568, unidades: 37, skus: 26},
-    {linea: "Pink Up", ingreso: 1490, unidades: 19, skus: 9},
+    {linea: "Bissu", ingreso: 2499, unidades: 36, skus: 25},
     {linea: "Wahl", ingreso: 1404, unidades: 3, skus: 3},
-    {linea: "Dapop", ingreso: 781, unidades: 16, skus: 5},
-    {linea: "Prosa", ingreso: 650, unidades: 13, skus: 1},
+    {linea: "Pink Up", ingreso: 1353, unidades: 17, skus: 8},
+    {linea: "Dapop", ingreso: 732, unidades: 15, skus: 5},
     {linea: "Tinte Kuul", ingreso: 603, unidades: 14, skus: 3},
     {linea: "Cosmeticos Bellet", ingreso: 568, unidades: 2, skus: 2},
+    {linea: "Prosa", ingreso: 550, unidades: 11, skus: 1},
     {linea: "MI", ingreso: 520, unidades: 5, skus: 3},
     {linea: "Kuul", ingreso: 516, unidades: 10, skus: 2},
     {linea: "Tinte Igora", ingreso: 478, unidades: 3, skus: 2},
@@ -1739,9 +1812,9 @@
     {linea: "Fantasy Nails", ingreso: 356, unidades: 6, skus: 6},
     {linea: "Xiomara", ingreso: 354, unidades: 4, skus: 2},
     {linea: "Tinte Colortech", ingreso: 253, unidades: 6, skus: 3},
-    {linea: "Tinte Hidra", ingreso: 248, unidades: 5, skus: 2},
     {linea: "Ouro", ingreso: 236, unidades: 2, skus: 1},
     {linea: "Nekane", ingreso: 208, unidades: 4, skus: 1},
+    {linea: "Tinte Hidra", ingreso: 197, unidades: 4, skus: 2},
     {linea: "Duo", ingreso: 194, unidades: 3, skus: 1},
     {linea: "Tinte Xiomara Sa", ingreso: 173, unidades: 3, skus: 2},
     {linea: "Katya", ingreso: 164, unidades: 2, skus: 1},
@@ -1758,8 +1831,8 @@
     {linea: "Apple", ingreso: 61, unidades: 2, skus: 2},
     {linea: "Tinte Bigen", ingreso: 56, unidades: 1, skus: 1},
     {linea: "Tinte Rbl", ingreso: 47, unidades: 1, skus: 1},
-    {linea: "Ruby Rose", ingreso: 43, unidades: 2, skus: 1},
     {linea: "Pomania", ingreso: 40, unidades: 1, skus: 1},
+    {linea: "Ruby Rose", ingreso: 22, unidades: 1, skus: 1},
     {linea: "Cleopatra", ingreso: 10, unidades: 1, skus: 1}
   ];
 
@@ -1799,7 +1872,6 @@
       {p:"BISSU LABIAL MATE #19 -3040519- LA HABANA",u:2,ing:87.93},
       {p:"BISSU POMADA P/CEJA -3902079- CAFE",u:1,ing:82.07},
       {p:"BISSU LABIAL HUM #014 -3040164-",u:2,ing:79.74},
-      {p:"BISSU TINTALINE LAB #03 VINO",u:1,ing:68.96},
       {p:"BISSU TINTALINE LAB #12 BORGOÑA",u:1,ing:68.96},
       {p:"BISSU SOMB QUINTETO #12 -3014012- CON AMOR",u:1,ing:68.1},
       {p:"BISSU SOMB QUINTETO #10 -3014010- SOY VALIOSA",u:1,ing:68.1},
@@ -1811,31 +1883,27 @@
       {p:"BISSU MINIESM #045 -3011045- TINTO",u:1,ing:21.55},
       {p:"BISSU MINIESM #044 -3011044- IMPERIO",u:1,ing:19.4}
     ],
-    "Pink Up": [
-      {p:"PINK UP RUBOR LIQ #05",u:4,ing:372.41},
-      {p:"PINK UP MASCARA VOLUME EXTREME -PKM01-",u:3,ing:292.23},
-      {p:"PINK UP LIP LINER #11 -PKEVL11- PARTY",u:3,ing:201.72},
-      {p:"PINK UP BROCHA -PK35- PRO FUNDATION",u:2,ing:170.69},
-      {p:"PINK UP MIST HAIR/BODY -PKSK76-",u:2,ing:158.62},
-      {p:"PINK UP SUGAR SCRUB -PKSK16- TROPICAL",u:1,ing:109.53},
-      {p:"PINK UP MIST HAIR/BODY -PKSK80-",u:1,ing:79.31},
-      {p:"PINK UP LAPIZ DEL LAB #24 -PLL24-",u:2,ing:62.07},
-      {p:"PINK UP ESMALTE -PKN35- TINTO",u:1,ing:43.1}
-    ],
     "Wahl": [
       {p:"WAHL MAQUINA PEANUT -8655 200-",u:1,ing:1034.51},
       {p:"WAHL CUCHILLA SHAVER FOIL BRGNDY 07",u:1,ing:327.58},
       {p:"WAHL AUMENTO SUELTO #1/2",u:1,ing:42.24}
     ],
+    "Pink Up": [
+      {p:"PINK UP MASCARA VOLUME EXTREME -PKM01-",u:3,ing:292.23},
+      {p:"PINK UP RUBOR LIQ #05",u:3,ing:279.31},
+      {p:"PINK UP LIP LINER #11 -PKEVL11- PARTY",u:3,ing:201.72},
+      {p:"PINK UP BROCHA -PK35- PRO FUNDATION",u:2,ing:170.69},
+      {p:"PINK UP MIST HAIR/BODY -PKSK76-",u:2,ing:158.62},
+      {p:"PINK UP SUGAR SCRUB -PKSK16- TROPICAL",u:1,ing:109.53},
+      {p:"PINK UP MIST HAIR/BODY -PKSK80-",u:1,ing:79.31},
+      {p:"PINK UP LAPIZ DEL LAB #24 -PLL24-",u:2,ing:62.07}
+    ],
     "Dapop": [
       {p:"DAPOP ENCHINADOR PEST -HB104366-",u:6,ing:325.86},
-      {p:"DAPOP BRILLO LAB POUT BOMB -HB108522- #05 TEDDY",u:4,ing:209.62},
+      {p:"DAPOP BRILLO LAB POUT BOMB -HB108522- #05 TEDDY",u:3,ing:160.34},
       {p:"DAPOP PARCHES P/ACNE 18PZS -HB10719- ESTRELLA",u:3,ing:124.14},
       {p:"DAPOP PARCHES P/ACNE 24PZS -HB109437- EFECTO UV",u:2,ing:82.76},
       {p:"DAPOP FIJADOR 28ML -HB106974-",u:1,ing:38.79}
-    ],
-    "Prosa": [
-      {p:"PROSA MASCARA TAPA GRIS SILICON",u:13,ing:649.99}
     ],
     "Tinte Kuul": [
       {p:"TINTE KUUL 90ML -AZUL CELESTE- FUNNY COLORS",u:6,ing:258.62},
@@ -1845,6 +1913,9 @@
     "Cosmeticos Bellet": [
       {p:"BELLET PALETA MINI AQUACOLOR PASTEL",u:1,ing:300.86},
       {p:"BELLET PALETA MINI AQUACOLOR NEON",u:1,ing:267.24}
+    ],
+    "Prosa": [
+      {p:"PROSA MASCARA TAPA GRIS SILICON",u:11,ing:549.99}
     ],
     "MI": [
       {p:"MI SPLASH CEPILLO OVALADO BAMBU -1698 00-",u:2,ing:253.88},
@@ -1887,15 +1958,15 @@
       {p:"TINTE COLOR TECH 90G -10.21- RUB EXT CLA NAC CEN",u:2,ing:84.48},
       {p:"TINTE COLOR TECH 90G -3.0- CASTAÑO OSCURO PROF",u:1,ing:42.24}
     ],
-    "Tinte Hidra": [
-      {p:"TINTE HIDRACOLOR 90ML -MAGENTA-",u:3,ing:155.17},
-      {p:"TINTE HIDRACOLOR 90ML -7.5- RUBIO CAOBA",u:2,ing:93.1}
-    ],
     "Ouro": [
       {p:"OURO SEDA DE LINO 65ML",u:2,ing:236.21}
     ],
     "Nekane": [
       {p:"NEKANE SHAMPOO ANTICAIDA 300ML",u:4,ing:208.45}
+    ],
+    "Tinte Hidra": [
+      {p:"TINTE HIDRACOLOR 90ML -MAGENTA-",u:2,ing:103.45},
+      {p:"TINTE HIDRACOLOR 90ML -7.5- RUBIO CAOBA",u:2,ing:93.1}
     ],
     "Duo": [
       {p:"DUO PEGAMENTO AMERIC P/PEST OBSCURO",u:3,ing:193.97}
@@ -1958,11 +2029,11 @@
     "Tinte Rbl": [
       {p:"TINTE RBL 90G -ROJO SANGRE-",u:1,ing:46.55}
     ],
-    "Ruby Rose": [
-      {p:"RUBY MASC FACIAL -HB802- PIÑA",u:2,ing:43.1}
-    ],
     "Pomania": [
       {p:"POMANIA MARIPOSA NEGRA C/12PZ",u:1,ing:39.66}
+    ],
+    "Ruby Rose": [
+      {p:"RUBY MASC FACIAL -HB802- PIÑA",u:1,ing:21.55}
     ],
     "Cleopatra": [
       {p:"CLEOPATRA PEINE MEDIDA",u:1,ing:10.35}
@@ -2278,7 +2349,7 @@
     renderLineaBarTable();
   }
 
-  const DIAS_PERIODO = 32; // dias que cubre el ultimo mes de ventas (1 nov - 2 dic 2026)
+  const DIAS_PERIODO = 31; // dias que cubre el ultimo mes de ventas (2 nov - 2 dic 2026)
   let currentModalLinea = null;
   let modalPeriodo = "mes";
 
@@ -2489,7 +2560,7 @@
     btn.addEventListener("click", () => {
       const presetRanges = {
         annual: ["2025-12-03","2026-12-02"], months6: ["2026-06-02","2026-12-02"],
-        months3: ["2026-09-02","2026-12-02"], month: ["2026-11-01","2026-12-02"]
+        months3: ["2026-09-02","2026-12-02"], month: ["2026-11-02","2026-12-02"]
       };
       const key = btn.getAttribute("data-period");
       if (presetRanges[key]) {
@@ -2513,6 +2584,117 @@
   const DATA_MIN_DATE = "2025-10-05", DATA_MAX_DATE = "2026-12-02";
   const TICKET_BASE = new Date("2025-09-10T00:00:00"); // i=0 es el 10-sep-2025 (para que el día de la semana no cambie)
   function idxToDate(i){ const d = new Date(TICKET_BASE.getTime()); d.setDate(d.getDate() + i); return d; }
+
+// ---- Ticker de ventas (estilo cotización) ----
+(function(){
+  const svg = document.getElementById("tk-chart"); if (!svg) return;
+  const selP = document.getElementById("tk-period"), selM = document.getElementById("tk-metric");
+  const elV = document.getElementById("tk-value"), elC = document.getElementById("tk-chg"), elD = document.getElementById("tk-date"), elL = document.getElementById("tk-legend");
+  const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  let minI = Infinity, END = 0;
+  ticketData.forEach(t => { if (t.i < minI) minI = t.i; if (t.i > END) END = t.i; });
+  const N = END + 1;
+  const R = new Float64Array(N), T = new Float64Array(N), U = new Float64Array(N);
+  const H = {}; // hourly by day for 1d
+  ticketData.forEach(t => { R[t.i] += t.r; T[t.i] += 1; U[t.i] += t.u;
+    if (t.i >= END - 7*53) { (H[t.i] = H[t.i] || {r:new Float64Array(24),t:new Float64Array(24),u:new Float64Array(24)}); H[t.i].r[t.h]+=t.r; H[t.i].t[t.h]+=1; H[t.i].u[t.h]+=t.u; } });
+  const dstr = (i, yr) => { const d = idxToDate(i); return d.getDate()+" "+MESES[d.getMonth()]+(yr?" "+d.getFullYear():""); };
+  const range = (a,b) => { const da=idxToDate(a), db=idxToDate(b); return dstr(a, da.getFullYear()!==db.getFullYear())+" – "+dstr(b,true); };
+  const sum = (A,a,b) => { let s=0; for (let i=Math.max(a,0); i<=b; i++) s+=A[i]; return s; };
+  const val = (m,r,t,u) => m==="r"?r : m==="t"?t : m==="u"?u : (t? r/t : 0);
+  const fmt = (m,v) => m==="r"||m==="a" ? "$"+v.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+" MXN" : Math.round(v).toLocaleString("es-MX")+(m==="t"?" tickets":" piezas");
+  const fmtAx = (m,v) => (m==="r"||m==="a" ? "$" : "") + (v>=10000 ? (v/1000).toLocaleString("es-MX",{maximumFractionDigits:1})+"k" : Math.round(v).toLocaleString("es-MX"));
+  const CFG = { "1s":{d:7,step:1,prev:"semana anterior"}, "1m":{d:31,step:1,prev:"mes anterior"}, "3m":{d:91,step:1,prev:"3 meses anteriores"},
+                "1a":{d:364,step:1,ma:7,prev:"hace un año"} };
+  function series(p, m){
+    if (p==="1d"){
+      const day=END, cmp=END-7, hrs=[]; for (let h=9; h<=20; h++) hrs.push(h);
+      const cum = (i,shift) => { const o=[]; let r=0,t=0,u=0; const HH=H[i]; hrs.forEach(h=>{ if(HH){r+=HH.r[h];t+=HH.t[h];u+=HH.u[h];} o.push({v:val(m,r,t,u), lab:(shift?"":"hasta las ")+(h+1)+":00"}); }); return o; };
+      const cur = cum(day), gh = H[cmp] ? cum(cmp,true) : null;
+      const tot = val(m,R[day],T[day],U[day]), pv = val(m,R[cmp],T[cmp],U[cmp]);
+      const d=idxToDate(day);
+      return {pts:cur, ghost:gh, tot, prev:(cmp>=minI?pv:null), prevLab:"el "+DIAS[d.getDay()]+" anterior", date:DIAS[d.getDay()]+" "+dstr(day,true),
+              xlab:(k)=>(hrs[k]+1)+"h", ghostLab:"El "+DIAS[d.getDay()]+" anterior ("+dstr(cmp)+")", curLab:dstr(day,true)};
+    }
+    const c=CFG[p], b=END, a=END-c.d+1, pts=[];
+    if (c.ma){
+      const avg=(s,e)=>{ const n=e-s+1; return m==="a"?val(m,sum(R,s,e),sum(T,s,e),0):val(m,sum(R,s,e)/n,sum(T,s,e)/n,sum(U,s,e)/n); };
+      for (let s=a; s<=b; s++) pts.push({v:avg(s-c.ma+1,s), lab:"promedio diario, semana al "+dstr(s,true), s});
+      const tot=val(m,sum(R,a,b),sum(T,a,b),sum(U,a,b)); const sh=364, mv4=(e)=>{ const s0=e-27; return m==="a"?val(m,sum(R,s0,e),sum(T,s0,e),0):val(m,sum(R,s0,e),sum(T,s0,e),sum(U,s0,e)); };
+      const f=(b-sh-27>=minI)?mv4(b-sh):0, l=mv4(b);
+      return {pts, ghost:null, tot, prev:null, chg:(f>0?(l/f-1)*100:null), prevLab:"últimas 4 semanas vs. las mismas semanas de "+c.prev, date:range(a,b), ma:true,
+              xlab:(k)=>{const d=idxToDate(pts[k].s); return MESES[d.getMonth()]+(d.getMonth()===0||k===0?" "+String(d.getFullYear()).slice(2):"");}, ghostLab:"", curLab:"Promedio diario de 7 días · "+range(a,b)};
+    }
+    for (let s=a; s<=b; s+=c.step){ const e=Math.min(s+c.step-1,b); pts.push({v:val(m,sum(R,s,e),sum(T,s,e),sum(U,s,e)), lab:c.step===1?dstr(s,true):"semana del "+dstr(s)+" al "+dstr(e,true), s}); }
+    let ghost=null; if (a-364>=minI){ ghost=pts.map(q=>{ const s=q.s-364, e=Math.min(s+c.step-1,b-364); return {v:val(m,sum(R,s,e),sum(T,s,e),sum(U,s,e)), lab:"año pasado"}; }); }
+    const tot=val(m,sum(R,a,b),sum(T,a,b),sum(U,a,b));
+    const pa=a-c.d, pb=a-1; const prev = pa>=minI ? val(m,sum(R,pa,pb),sum(T,pa,pb),sum(U,pa,pb)) : null;
+    return {pts, ghost, tot, prev, prevLab:"vs. "+c.prev, date:range(a,b), xlab:(k)=>{const d=idxToDate(pts[k].s); return d.getDate()+" "+MESES[d.getMonth()];}, ghostLab:"Mismo periodo del año pasado", curLab:range(a,b)};
+  }
+  let W=760; const Hh=250, L=6, Rm=58, Tp=12, B=28;
+  let S=null, M="r";
+  function head(v, chgTxt, cls, date){ elV.textContent=v; elC.textContent=chgTxt; elC.className="tk-chg "+(cls||""); elD.textContent=date; }
+  function resetHead(){
+    if (!S) return; let txt="", cls="";
+    if (S.chg!=null){ const pc=S.chg; cls=pc>=0?"up":"down"; txt=(pc>=0?"↑ +":"↓ ")+pc.toFixed(2)+"% "+S.prevLab; }
+    else if (S.prev!=null && S.prev>0){ const pc=(S.tot/S.prev-1)*100; cls=pc>=0?"up":"down"; txt=(pc>=0?"↑ +":"↓ ")+pc.toFixed(2)+"% "+S.prevLab; }
+    head(fmt(M,S.tot), txt, cls, S.date);
+  }
+  function draw(){
+    W=Math.max(300,Math.round(svg.getBoundingClientRect().width)||760); svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
+    const p=selP.value; M=selM.value; S=series(p,M);
+    const main=S.pts.map(q=>q.v), gv=S.ghost?S.ghost.map(q=>q.v).sort((a,b)=>a-b):[];
+    const g90=gv.length?gv[Math.floor(gv.length*0.85)]:-Infinity;
+    let lo=Math.min(...main.concat(gv)), hi=Math.max(Math.max(...main), g90); if (!S.ma && (p==="1d"||M!=="a")) lo=Math.min(0,lo); if (hi===lo) hi=lo+1;
+    const raw=(hi-lo)/3, mag=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/mag, stp=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*mag;
+    lo=Math.floor(lo/stp)*stp; const nt=Math.max(1,Math.ceil((hi-lo)/stp)); hi=lo+nt*stp;
+    const n=S.pts.length, x=k=> L+(W-L-Rm)*(n===1?0.5:k/(n-1)), y=v=> Tp+(Hh-Tp-B)*(1-(v-lo)/(hi-lo));
+    const path=arr=>arr.map((q,k)=>(k?"L":"M")+x(k).toFixed(1)+" "+y(q.v).toFixed(1)).join(" ");
+    let g='<defs><linearGradient id="tk-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient><clipPath id="tk-clip"><rect x="0" y="'+(Tp-4)+'" width="'+W+'" height="'+(Hh-B-Tp+4)+'"/></clipPath></defs>';
+    for (let k=0;k<=nt;k++){ const v=lo+stp*k, yy=y(v); g+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--border)" stroke-width="1"/><text x="'+(W-Rm+10)+'" y="'+(yy+4)+'">'+fmtAx(M,v)+'</text>'; }
+    const nl=Math.min(W<500?3:(S.ma?7:6),n), used=new Set();
+    for (let j=0;j<nl;j++){ const k=Math.round(j*(n-1)/Math.max(nl-1,1)); if(used.has(k))continue; used.add(k); g+='<text x="'+x(k)+'" y="'+(Hh-6)+'" text-anchor="'+(k===0?"start":k===n-1?"end":"middle")+'">'+S.xlab(k)+'</text>'; }
+    if (S.ghost) g+='<path d="'+path(S.ghost)+'" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8" clip-path="url(#tk-clip)"/>';
+    const line=path(S.pts);
+    g+='<path d="'+line+' L'+x(n-1).toFixed(1)+' '+y(lo)+' L'+x(0).toFixed(1)+' '+y(lo)+' Z" fill="url(#tk-grad)"/>';
+    g+='<path d="'+line+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+    g+='<line id="tk-x" y1="'+Tp+'" y2="'+(Hh-B)+'" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/><circle id="tk-dot" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>';
+    g+='<rect id="tk-hit" x="0" y="0" width="'+W+'" height="'+Hh+'" fill="transparent"/>';
+    svg.innerHTML=g;
+    elL.innerHTML='<span><i></i>'+S.curLab+'</span>'+(S.ghost?'<span><i class="ghost"></i>'+S.ghostLab+'</span>':'');
+    resetHead();
+    const hit=svg.querySelector("#tk-hit"), xl=svg.querySelector("#tk-x"), dot=svg.querySelector("#tk-dot");
+    const move=ev=>{ const rc=svg.getBoundingClientRect(), cx=(ev.touches?ev.touches[0].clientX:ev.clientX); const px=(cx-rc.left)/rc.width*W;
+      let k=Math.round((px-L)/((W-L-Rm)/Math.max(n-1,1))); k=Math.max(0,Math.min(n-1,k)); const q=S.pts[k];
+      xl.setAttribute("x1",x(k)); xl.setAttribute("x2",x(k)); dot.setAttribute("cx",x(k)); dot.setAttribute("cy",y(q.v)); xl.setAttribute("visibility","visible"); dot.setAttribute("visibility","visible");
+      let txt="",cls=""; if (S.ma){ txt=""; } else if (S.ghost && S.ghost[k] && S.ghost[k].v>0){ const pc=(q.v/S.ghost[k].v-1)*100; cls=pc>=0?"up":"down"; txt=(pc>=0?"↑ +":"↓ ")+pc.toFixed(1)+"% vs. "+(p==="1d"?"el día de comparación":"año pasado"); }
+      head(fmt(M,q.v), txt, cls, q.lab); };
+    const leave=()=>{ xl.setAttribute("visibility","hidden"); dot.setAttribute("visibility","hidden"); resetHead(); };
+    hit.addEventListener("mousemove",move); hit.addEventListener("touchmove",move,{passive:true}); hit.addEventListener("touchstart",move,{passive:true});
+    hit.addEventListener("mouseleave",leave); hit.addEventListener("touchend",leave);
+  }
+  // menús desplegables tipo cotización
+  document.querySelectorAll("#ticker-card .tk-pill").forEach(pill=>{
+    const sel=pill.querySelector("select"); const btn=document.createElement("button"); btn.type="button"; btn.className="tk-btn"; btn.setAttribute("aria-haspopup","listbox"); btn.setAttribute("aria-expanded","false");
+    const menu=document.createElement("ul"); menu.className="tk-menu"; menu.setAttribute("role","listbox"); menu.hidden=true;
+    const lab=()=>{ btn.innerHTML='<span>'+sel.options[sel.selectedIndex].text+'</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    const build=()=>{ menu.innerHTML=""; [...sel.options].forEach(o=>{ const li=document.createElement("li"); li.setAttribute("role","option"); li.tabIndex=0; li.setAttribute("aria-selected",o.selected?"true":"false"); li.innerHTML='<span>'+o.text+'</span><span class="ck">✓</span>';
+      const pick=()=>{ sel.value=o.value; lab(); close(); sel.dispatchEvent(new Event("change")); btn.focus(); };
+      li.addEventListener("click",pick); li.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();} if(e.key==="Escape"){close();btn.focus();} if(e.key==="ArrowDown"){e.preventDefault();(li.nextElementSibling||li).focus();} if(e.key==="ArrowUp"){e.preventDefault();(li.previousElementSibling||li).focus();} });
+      menu.appendChild(li); }); };
+    const close=()=>{ menu.hidden=true; btn.setAttribute("aria-expanded","false"); };
+    btn.addEventListener("click",e=>{ e.stopPropagation(); const op=menu.hidden; document.querySelectorAll("#ticker-card .tk-menu").forEach(m=>m.hidden=true); document.querySelectorAll("#ticker-card .tk-btn").forEach(b=>b.setAttribute("aria-expanded","false")); if(op){ build(); menu.style.left="auto"; menu.style.right="0"; menu.hidden=false; btn.setAttribute("aria-expanded","true");
+      const r=menu.getBoundingClientRect(); if (r.left<8){ menu.style.right="auto"; menu.style.left="0"; } (menu.querySelector('[aria-selected="true"]')||menu.firstChild).focus(); } });
+    document.addEventListener("click",e=>{ if(!pill.contains(e.target)) close(); });
+    lab(); pill.appendChild(btn); pill.appendChild(menu);
+  });
+  selP.addEventListener("change",draw); selM.addEventListener("change",draw);
+  let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(svg.getBoundingClientRect().width) draw(); },150); });
+  document.querySelectorAll('[data-target="nav-ventas"]').forEach(b=>b.addEventListener("click",()=>setTimeout(draw,30)));
+  draw();
+})();
+
   function dateToIdx(dateStr){ const d = new Date(dateStr + "T00:00:00"); return Math.round((d - TICKET_BASE) / 86400000); }
   function dowOf(i){ return (2 + (i % 7 + 7) % 7) % 7; } // Monday=0 .. Sunday=6
   const MESES_ABR = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
